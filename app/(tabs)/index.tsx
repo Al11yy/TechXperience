@@ -1,440 +1,400 @@
-import { ArrowRight, Baby, Bell, Clapperboard, Crown, EllipsisVertical, Menu, Search, Trophy, Tv, Volleyball, Zap } from 'lucide-react-native';
-import React from 'react';
-// DI SINI TADI ERRORNYA: StyleSheet harus di-import
-import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import {
+  Bell,
+  BookOpen,
+  Calendar,
+  MessageSquare,
+  PlayCircle,
+  Search,
+  User,
+  Users,
+} from "lucide-react-native";
+import React from "react";
+import {
+  Image,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-// Komponen Reusable untuk Item Kategori
-const CategoryItem = ({ Icon, label }: { Icon: any, label: string }) => (
-  <View style={{ alignItems: 'center', gap: 4 }}>
-    <View style={{ backgroundColor: '#ebebeb', borderRadius: 100, padding: 10, borderWidth:1, borderColor: '#b8b8b8'}}>
-      <Icon color="#656565" size={24} />
-    </View>
-    <Text style={{ fontSize: 12, fontWeight: '500', color: '#585858' }}>{label}</Text>
-  </View>
-);
-
-const CategoryCard = ({ title, Icon, color }: { title: string, Icon: any, color: string }) => (
-  <TouchableOpacity style={[styles.categoryCard, { backgroundColor: color }]}>
-    <Icon color="white" size={32} strokeWidth={2} />
-    <Text style={styles.categoryCardTitle}>{title}</Text>
-    <Icon color="white" size={90} style={styles.categoryCardIconBg} strokeWidth={1} />
-  </TouchableOpacity>
-);
-
-// Const Styles buat Section 5
-const styles = StyleSheet.create({
-  cardContainer: {
-    backgroundColor: '#e9e8e8', 
-    borderWidth:1,
-    borderColor: '#b8b8b8',
-    borderRadius: 25,
-    padding: 20,
-  },
-  headerRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 20,
-  },
-  poster: {
-    width: 60,
-    height: 60,
-    borderRadius: 12,
-    backgroundColor: '#ccc',
-  },
-  titleContainer: {
-    flex: 1,
-    marginLeft: 15,
-  },
-  title: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    color: '#444',
-  },
-  author: {
-    fontSize: 14,
-    color: '#777',
-  },
-  menuButton: {
-    padding: 5,
-  },
-  commentBox: {
-    backgroundColor: '#F0F0F0',
-    borderRadius: 20,
-    padding: 15,
-  },
-  commentHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 8,
-  },
-  commentLabel: {
-    fontWeight: 'bold',
-    fontSize: 14,
-    color: '#444',
-  },
-  commentCount: {
-    fontSize: 12,
-    color: '#888',
-    marginLeft: 5,
-  },
-  commentContent: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  avatar: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: '#6A5ACD',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: 10,
-  },
-  avatarText: {
-    color: '#FFF',
-    fontWeight: 'bold',
-    fontSize: 11,
-  },
-  commentText: {
-    flex: 1,
-    fontSize: 13,
-    color: '#555',
-  },
-  chip: {
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 20,
-    backgroundColor: '#f0f0f0',
-    borderWidth: 1,
-    borderColor: '#e0e0e0',
-  },
-  chipText: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#555',
-  },
-  categoryCard: {
-    width: 150,
-    height: 150,
-    borderRadius: 24,
-    padding: 20,
-    justifyContent: 'space-between',
-    overflow: 'hidden',
-    position: 'relative',
-  },
-  categoryCardTitle: {
-    fontSize: 20,
-    fontWeight: '800',
-    color: 'white',
-    lineHeight: 26,
-    zIndex: 10,
-  },
-  categoryCardIconBg: {
-    position: 'absolute',
-    right: -25,
-    bottom: -25,
-    opacity: 0.15,
-    transform: [{ rotate: '-20deg' }],
-  },
-});
-
-export default function App() {
+export default function HomeScreen() {
   return (
-    <SafeAreaView style={{padding:24}} >
-      <ScrollView  showsVerticalScrollIndicator={false}>
-
-      <View style={{
-        flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }} >
-        <Image
-            source={require('../../assets/images/logo2.png')}
-            style={{ width: 100, height: 50, }}/>
-
-        <View style={{flexDirection: 'row', gap: 10, alignItems: 'center'}} >
-          
-          <Search color="#000000" />
-          <Bell color="#000000" />
-
+    <SafeAreaView style={{ flex: 1, backgroundColor: "#fff" }}>
+      {/* Header Fixed */}
+      <View style={styles.header}>
+        <View>
+          {/* Ganti text ini dengan Image Logo Techxperience lo */}
+          <Image
+            source={require("../../assets/images/logo2.png")}
+            style={{ width: 120, height: 40 }}
+            resizeMode="contain"
+          />
+        </View>
+        <View style={styles.headerIcons}>
           <TouchableOpacity>
-          <Menu color="#000000"/>
+            <Bell color="#000" size={24} />
           </TouchableOpacity>
-
-        </View>
-
-      </View>
-
-        
-      {/* SECTION SLIDE SHOW */}
-      {/* Bagian Filter Kategori yang diperbagus */}
-
-      <ScrollView 
-        horizontal 
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ gap: 8, marginTop: 15 }}
-      >
-        {['Semua', 'Drama Korea', 'Sports', 'Movies', 'Kids', 'Anime', 'News'].map((item, index) => (
-          <TouchableOpacity 
-            key={index} 
-            style={[styles.chip, index === 0 && { backgroundColor: '#ff2344', borderColor: '#ff2344' }]}
-          >
-            <Text style={[styles.chipText, index === 0 && { color: '#fff' }]}>
-              {item}
-            </Text>
+          <TouchableOpacity>
+            <Search color="#000" size={24} />
           </TouchableOpacity>
-        ))}
-      </ScrollView>
-
-      {/* SECTION SLIDE SHOW */}
-
-      <ScrollView 
-        horizontal 
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ gap: 12, marginTop: 10 }}
-      >
-        <Image  source={require('../../assets/images/google.png')} style={{ width:345, height:180,borderRadius:15 }}/>
-        <Image  source={require('../../assets/images/google.png')} style={{ width:345, height:180,borderRadius:15 }}/>
-        <Image  source={require('../../assets/images/google.png')} style={{ width:345, height:180,borderRadius:15 }}/>
-      </ScrollView>
-
-      {/* SECTION category  */}
-
-      <View style={{ flexDirection: 'row', alignItems: 'flex-start', marginTop: 25, justifyContent: 'space-between' }}>
-
-        <CategoryItem Icon={Trophy} label="Trophy" />
-        <CategoryItem Icon={Volleyball} label="Sport" />
-        <CategoryItem Icon={Crown} label="VIP" />
-        <CategoryItem Icon={Tv} label="Live TV" />
-        <CategoryItem Icon={Clapperboard} label="Movies" />
-
-      </View>
-      
-      {/* SECTION category 2 */}
-
-      <View style={{ flexDirection: 'row', alignItems: 'flex-start', marginTop: 15, justifyContent: 'space-between' }}>
-
-        <CategoryItem Icon={Volleyball} label="VNL" />
-        <CategoryItem Icon={Crown} label="Originals" />
-        <CategoryItem Icon={Tv} label="News" />
-        <CategoryItem Icon={Clapperboard} label="Series" />
-        <CategoryItem Icon={Baby} label="Kids" />
-        
+          <TouchableOpacity>
+            <User color="#000" size={24} />
+          </TouchableOpacity>
+        </View>
       </View>
 
-      {/* SECTION SLIDE SHOW  2*/}
-      
-      <View style={{ flexDirection: 'row', alignItems: 'flex-start', marginTop: 30, justifyContent: 'space-between' }}>
-      <Text style={{ fontSize: 15, fontWeight: '700', color: '#3f3e3e'}}>Pertandingan Hari Ini</Text>
-      <ArrowRight color="#656565" size={24} />
-      </View>
-
-      <ScrollView 
-        horizontal 
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ gap: 12, marginTop: 15 }}
-      >
-        
-        <View style={{ gap: 4 }}>
-        <Image  source={require('../../assets/images/google.png')} style={{ width:180, height:120,borderRadius:15 }}/>
-        <Text style={{ fontSize: 12, fontWeight: '500', color: '#585858'}}>Getafe VS Valencia - LaLiga</Text>
-        <Text style={{ fontSize: 12, fontWeight: '300', color: '#585858'}}>Bein 1</Text>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ paddingBottom: 100 }}>
+        {/* Hero Banner */}
+        <View style={styles.sectionContainer}>
+          <Image
+            source={require("../../assets/images/hero-img.png")}
+            style={styles.heroBanner}
+          />
         </View>
 
-        <View style={{ gap: 4 }}>
-        <Image  source={require('../../assets/images/google.png')} style={{ width:180, height:120,borderRadius:15 }}/>
-        <Text style={{ fontSize: 12, fontWeight: '500', color: '#585858'}}>Getafe VS Valencia - LaLiga</Text>
-        <Text style={{ fontSize: 12, fontWeight: '300', color: '#585858'}}>Bein 1</Text>
+        {/* Main Menu Grid (4 Tombol) */}
+        <View style={styles.menuGrid}>
+          <MenuButton icon={BookOpen} label="Modul Akademi" />
+          <MenuButton icon={Users} label="Community" />
+          <MenuButton icon={Calendar} label="Event Hackton" />
+          <MenuButton icon={MessageSquare} label="Chat CS" />
         </View>
 
-        <View style={{ gap: 4 }}>
-        <Image  source={require('../../assets/images/google.png')} style={{ width:180, height:120,borderRadius:15 }}/>
-        <Text style={{ fontSize: 12, fontWeight: '500', color: '#585858', padding:10}}>Getafe VS Valencia - LaLiga</Text>
-        <Text style={{ fontSize: 12, fontWeight: '300', color: '#585858'}}>Bein 1</Text>
+        {/* Section 1: Mau Belajar Apa */}
+        <SectionHeader title="📖 Mau belajar apa ni" />
+        <View style={styles.courseGrid}>
+          <CourseCard
+            image={require("../../assets/images/1.jpg")}
+            title="Dasar Belajar Design"
+            subtitle="Belajar design dari dasar"
+          />
+          <CourseCard
+            image={require("../../assets/images/2.jpg")}
+            title="Dasar Belajar MySQL"
+            subtitle="Belajar database dasar dulu"
+          />
+          <CourseCard
+            image={require("../../assets/images/jaringan-img.jpg")}
+            title="Dasar Belajar Jaringan"
+            subtitle="Belajar jaringan bersama Pak Erlan"
+          />
+          <CourseCard
+            image={require("../../assets/images/frontend-img.jpg")}
+            title="Mahir menjadi frontend"
+            subtitle="Mau jadi FE belajar disini dulu"
+          />
         </View>
 
-        
-      </ScrollView>
-
-       {/* SECTION SLIDE SHOW  3*/} 
-
-      <View style={{ flexDirection: 'row', alignItems: 'flex-start', marginTop: 1, justifyContent: 'space-between' }}>
-      <Text style={{ fontSize: 15, fontWeight: '700', color: '#3f3e3e'}}>Favorit Selamanya! 🫶🏼</Text>
-      <ArrowRight color="#656565" size={24} />
-      </View>
-
-      <ScrollView 
-        horizontal 
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ gap: 12, marginTop: 15 }}
-      >
-        
-        <View style={{ gap: 4 }}>
-        <Image  source={require('../../assets/images/google.png')} style={{ width:140, height:200,borderRadius:15 }}/>
-        <Text style={{ fontSize: 12, fontWeight: '500', color: '#585858'}}>Classic Dangdut </Text>
-        <Text style={{ fontSize: 12, fontWeight: '300', color: '#585858'}}>Bein 1</Text>
-        </View>
-
-        <View style={{ gap: 4 }}>
-        <Image  source={require('../../assets/images/google.png')} style={{ width:140, height:200,borderRadius:15 }}/>
-        <Text style={{ fontSize: 12, fontWeight: '500', color: '#585858'}}>Classic Dangdut </Text>
-        <Text style={{ fontSize: 12, fontWeight: '300', color: '#585858'}}>Bein 1</Text>
-        </View>
-
-        <View style={{ gap: 4 }}>
-        <Image  source={require('../../assets/images/google.png')} style={{ width:140, height:200,borderRadius:15 }}/>
-        <Text style={{ fontSize: 12, fontWeight: '500', color: '#585858', padding:10}}>Classic Dangdut </Text>
-        <Text style={{ fontSize: 12, fontWeight: '300', color: '#585858'}}>Bein 1</Text>
-        </View>
-
-        
-      </ScrollView>
-
-      {/* SECTION SLIDE SHOW  4*/}
-      
-      <View style={{ flexDirection: 'row', alignItems: 'flex-start', marginTop: 1, justifyContent: 'space-between' }}>
-      <Text style={{ fontSize: 15, fontWeight: '700', color: '#3f3e3e'}}>Upcoming On Vidio</Text>
-      </View>
-
-      <ScrollView 
-        horizontal 
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ gap: 12, marginTop: 15 }}
-      >
-        
-        <View style={{ gap: 4 }}>
-        <Image  source={require('../../assets/images/google.png')} style={{ width:180, height:120,borderRadius:15 }}/>
-        <Text style={{ fontSize: 12, fontWeight: '500', color: '#585858'}}>Getafe VS Valencia - LaLiga</Text>
-        <Text style={{ fontSize: 12, fontWeight: '300', color: '#585858'}}>Bein 1</Text>
-        </View>
-
-        <View style={{ gap: 4 }}>
-        <Image  source={require('../../assets/images/google.png')} style={{ width:180, height:120,borderRadius:15 }}/>
-        <Text style={{ fontSize: 12, fontWeight: '500', color: '#585858'}}>Getafe VS Valencia - LaLiga</Text>
-        <Text style={{ fontSize: 12, fontWeight: '300', color: '#585858'}}>Bein 1</Text>
-        </View>
-
-        <View style={{ gap: 4 }}>
-        <Image  source={require('../../assets/images/google.png')} style={{ width:180, height:120,borderRadius:15 }}/>
-        <Text style={{ fontSize: 12, fontWeight: '500', color: '#585858', padding:10}}>Getafe VS Valencia - LaLiga</Text>
-        <Text style={{ fontSize: 12, fontWeight: '300', color: '#585858'}}>Bein 1</Text>
-        </View>
-
-        
-      </ScrollView>
-
-      {/* SECTION 5 - Movie Review Card */}
-      <View style={{ marginTop: 10, marginBottom: 20 }}>
-        <Text style={{ fontSize: 15, fontWeight: '700', color: '#3f3e3e', marginBottom: 15 }}>
-          Review Film Terbaru
-        </Text>
-
-        <ScrollView 
-          horizontal 
+        {/* Section 3: Event Terdekat (Chips) */}
+        <SectionHeader title="📆 Ikuti Event Terdekat" />
+        <ScrollView
+          horizontal
           showsHorizontalScrollIndicator={false}
-          contentContainerStyle={{ gap: 16, paddingRight: 20 }} // Kasih jarak antar card
-        >
-          {/* Card 1 */}
-          <View style={[styles.cardContainer, { width: 330 }]}>
-            <View style={styles.headerRow}>
-              <Image source={require('../../assets/images/google.png')} style={styles.poster} />
-              <View style={styles.titleContainer}>
-                <Text style={styles.title}>Sang Pemimpi</Text>
-                <Text style={styles.author}>Andrea Hirata</Text>
-              </View>
-              <TouchableOpacity style={styles.menuButton}>
-                <EllipsisVertical color="#000" size={20} /> 
-              </TouchableOpacity>
-            </View>
-            <View style={styles.commentBox}>
-              <View style={styles.commentHeader}>
-                <Text style={styles.commentLabel}>Comments</Text>
-                <Text style={styles.commentCount}>9.6k</Text>
-              </View>
-              <View style={styles.commentContent}>
-                <View style={styles.avatar}><Text style={styles.avatarText}>AK</Text></View>
-                <Text style={styles.commentText} numberOfLines={2}>
-                  Seru banget film dari andrea hirata ini menginspirasi!
-                </Text>
-              </View>
-            </View>
-          </View>
-
-          {/* Card 2 */}
-          <View style={[styles.cardContainer, { width: 330 }]}>
-            <View style={styles.headerRow}>
-              <Image source={require('../../assets/images/google.png')} style={styles.poster} />
-              <View style={styles.titleContainer}>
-                <Text style={styles.title}>Laskar Pelangi</Text>
-                <Text style={styles.author}>Andrea Hirata</Text>
-              </View>
-              <TouchableOpacity style={styles.menuButton}>
-                <EllipsisVertical color="#000" size={20} /> 
-              </TouchableOpacity>
-            </View>
-            <View style={styles.commentBox}>
-              <View style={styles.commentHeader}>
-                <Text style={styles.commentLabel}>Comments</Text>
-                <Text style={styles.commentCount}>12k</Text>
-              </View>
-              <View style={styles.commentContent}>
-                <View style={styles.avatar}><Text style={styles.avatarText}>BM</Text></View>
-                <Text style={styles.commentText} numberOfLines={2}>
-                  Film legendaris yang nggak bosen ditonton berkali-kali!
-                </Text>
-              </View>
-            </View>
-          </View>
-
-          {/* Card 3 */}
-          <View style={[styles.cardContainer, { width: 330 }]}>
-            <View style={styles.headerRow}>
-              <Image source={require('../../assets/images/google.png')} style={styles.poster} />
-              <View style={styles.titleContainer}>
-                <Text style={styles.title}>Edensor</Text>
-                <Text style={styles.author}>Andrea Hirata</Text>
-              </View>
-              <TouchableOpacity style={styles.menuButton}>
-                <EllipsisVertical color="#000" size={20} /> 
-              </TouchableOpacity>
-            </View>
-            <View style={styles.commentBox}>
-              <View style={styles.commentHeader}>
-                <Text style={styles.commentLabel}>Comments</Text>
-                <Text style={styles.commentCount}>5.2k</Text>
-              </View>
-              <View style={styles.commentContent}>
-                <View style={styles.avatar}><Text style={styles.avatarText}>RP</Text></View>
-                <Text style={styles.commentText} numberOfLines={2}>
-                  Visualnya keren banget, bener-bener kayak di novelnya.
-                </Text>
-              </View>
-            </View>
-          </View>
-
+          contentContainerStyle={styles.chipContainer}>
+          <Chip label="Hackaton" />
+          <Chip label="Design web" />
+          <Chip label="Workshop" />
+          <Chip label="Lomba" />
         </ScrollView>
-      </View>
 
-        {/* SECTION 6 */}
-        <View style={{ marginTop: 10, marginBottom: 20 }}>
-          <Text style={{ fontSize: 15, fontWeight: '700', color: '#3f3e3e', marginBottom: 15}}>
-            Categories
-          </Text>
-          
-          <ScrollView 
-            horizontal 
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={{ gap: 12, paddingRight: 20 }}
-          >
-            <CategoryCard title={`New\nReleases`} Icon={Clapperboard} color="#FF5733" />
-            <CategoryCard title={`Top\nMovies`} Icon={Trophy} color="#C70039" />
-            <CategoryCard title={`Local\nSeries`} Icon={Tv} color="#8E44AD" />
-            <CategoryCard title={`Action\nHits`} Icon={Zap} color="#28B463" />
-          </ScrollView>
-          
+        {/* Banner Event Besar */}
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.horizontalList}>
+          <Image
+            source={require("../../assets/images/1.png")}
+            style={styles.posterCard}
+          />
+          <Image
+            source={require("../../assets/images/2.png")}
+            style={styles.posterCard}
+          />
+        </ScrollView>
+
+        {/* Poster Event Horizontal */}
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.horizontalList}>
+          <Image
+            source={require("../../assets/images/4.png")}
+            style={styles.posterCard}
+          />
+          <Image
+            source={require("../../assets/images/3.png")}
+            style={styles.posterCard}
+          />
+        </ScrollView>
+
+        {/* Section 4: Program Techxperience */}
+        <SectionHeader title="📆 Program Techxperience" />
+        <View style={styles.programGrid}>
+          <ProgramCard
+            title="Techxperience Career"
+            icon={require("../../assets/images/career.png")}
+          />
+          <ProgramCard
+            title="Pengembangan Usaha"
+            icon={require("../../assets/images/usaha.png")}
+          />
+          <ProgramCard
+            title="Beasiswa Kuliah"
+            icon={require("../../assets/images/kuliah.png")}
+          />
+          <ProgramCard
+            title="Techxperience Roadmap"
+            icon={require("../../assets/images/roadmap.png")}
+          />
         </View>
-
-
-
-    </ScrollView>    
+      </ScrollView>
     </SafeAreaView>
   );
 }
+
+// --- SUB COMPONENTS BIAR RAPI ---
+
+const MenuButton = ({ icon: Icon, label }: any) => (
+  <TouchableOpacity style={styles.menuItem}>
+    <View style={styles.menuIconContainer}>
+      <Icon size={24} color="#333" />
+    </View>
+    <Text style={styles.menuText}>{label}</Text>
+  </TouchableOpacity>
+);
+
+const SectionHeader = ({ title }: { title: string }) => (
+  <View style={styles.sectionHeader}>
+    <Text style={styles.sectionTitle}>{title}</Text>
+    <TouchableOpacity>
+      <Text style={styles.seeAllText}>Lihat Semua</Text>
+    </TouchableOpacity>
+  </View>
+);
+
+const CourseCard = ({ image, title, subtitle }: any) => (
+  <TouchableOpacity style={styles.courseCard}>
+    <Image source={image} style={styles.courseImage} />
+    <View style={styles.courseContent}>
+      <Text style={styles.courseTitle} numberOfLines={2}>
+        {title}
+      </Text>
+      <Text style={styles.courseSubtitle} numberOfLines={1}>
+        {subtitle}
+      </Text>
+      <View style={styles.startBtn}>
+        <Text style={styles.startBtnText}>Mulai Belajar</Text>
+        <PlayCircle size={12} color="#555" />
+      </View>
+    </View>
+  </TouchableOpacity>
+);
+
+const Chip = ({ label }: { label: string }) => (
+  <TouchableOpacity style={styles.chip}>
+    <Text style={styles.chipText}>{label}</Text>
+  </TouchableOpacity>
+);
+
+const ProgramCard = ({ title, icon }: any) => (
+  <TouchableOpacity style={styles.programCard}>
+    <Image source={icon} style={{ width: 30, height: 30, marginBottom: 8 }} />
+    <Text style={styles.programText}>{title}</Text>
+  </TouchableOpacity>
+);
+
+// --- STYLES ---
+
+const styles = StyleSheet.create({
+  header: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingHorizontal: 20,
+    paddingVertical: 15,
+  },
+  logoText: {
+    fontSize: 18,
+    fontWeight: "900",
+    color: "#000040",
+  },
+  headerIcons: {
+    flexDirection: "row",
+    gap: 15,
+  },
+  sectionContainer: {
+    paddingHorizontal: 20,
+    marginTop: 10,
+  },
+  heroBanner: {
+    width: "100%",
+    height: 160,
+    borderRadius: 15,
+    backgroundColor: "#000040", // Placeholder color
+  },
+
+  // Menu Grid Styles
+  menuGrid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
+    paddingHorizontal: 20,
+    marginTop: 20,
+    gap: 12,
+  },
+  menuItem: {
+    width: "48%", // 2 kolom
+    backgroundColor: "#F0F0F0",
+    borderRadius: 12,
+    padding: 12,
+    flexDirection: "row",
+    alignItems: "center",
+    borderLeftWidth: 4,
+    borderLeftColor: "#0186FF", // Garis biru di kiri
+    gap: 10,
+  },
+  menuIconContainer: {
+    // Space for icon
+  },
+  menuText: {
+    fontSize: 13,
+    fontWeight: "600",
+    color: "#444",
+    flex: 1,
+  },
+
+  // Section Headers
+  sectionHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingHorizontal: 20,
+    marginTop: 25,
+    marginBottom: 10,
+  },
+  sectionTitle: {
+    fontSize: 16,
+    fontWeight: "800",
+    color: "#333",
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  seeAllText: {
+    fontSize: 12,
+    color: "#999",
+  },
+
+  // Horizontal Lists
+  horizontalList: {
+    paddingHorizontal: 20,
+    gap: 15,
+  },
+
+  courseGrid: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    justifyContent: "space-between",
+    paddingHorizontal: 20,
+    gap: 12,
+  },
+
+  // Course Card
+  courseCard: {
+    width: "48%",
+    backgroundColor: "#F5F5F5",
+    borderRadius: 12,
+    overflow: "hidden",
+  },
+  courseImage: {
+    width: "100%",
+    height: 100,
+  },
+  courseContent: {
+    padding: 10,
+  },
+  courseTitle: {
+    fontSize: 14,
+    fontWeight: "bold",
+    color: "#333",
+    marginBottom: 4,
+  },
+  courseSubtitle: {
+    fontSize: 11,
+    color: "#777",
+    marginBottom: 10,
+  },
+  startBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "flex-end",
+    gap: 4,
+  },
+  startBtnText: {
+    fontSize: 10,
+    color: "#555",
+  },
+
+  // Chips
+  chipContainer: {
+    paddingHorizontal: 20,
+    gap: 10,
+  },
+  chip: {
+    borderWidth: 1,
+    borderColor: "#ccc",
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 8,
+    backgroundColor: "#fff",
+  },
+  chipText: {
+    fontSize: 13,
+    fontWeight: "600",
+    color: "#444",
+  },
+
+  // Event Banner
+  eventBanner: {
+    width: "100%",
+    height: 170,
+    borderRadius: 15,
+    resizeMode: "cover",
+  },
+  posterCard: {
+    width: 280,
+    height: 160,
+    borderRadius: 15,
+    marginTop: 15,
+  },
+
+  // Program Grid (Bottom)
+  programGrid: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    paddingHorizontal: 20,
+    gap: 10,
+  },
+  programCard: {
+    width: "23%", // 4 kolom
+    backgroundColor: "#EAECF1", // Biru muda banget
+    borderRadius: 10,
+    padding: 10,
+    alignItems: "center",
+    borderRightWidth: 3,
+    borderRightColor: "#0186FF", // Garis biru di kanan/bawah
+    borderBottomWidth: 3,
+    borderBottomColor: "#0186FF",
+    height: 100,
+    justifyContent: "center",
+  },
+  programText: {
+    fontSize: 10,
+    textAlign: "center",
+    fontWeight: "600",
+    color: "#444",
+  },
+});

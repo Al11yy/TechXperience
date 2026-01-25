@@ -1,50 +1,82 @@
-# Welcome to your Expo app 👋
+# TechXperience
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+<div align="center">
+  <img src="./assets/images/logo.png" alt="Logo TechXperience" width="250" />
+  <br />
+  <br />
+  <p>
+    <b>Belajar Technology & Dapatkan Pengalamannya</b>
+  </p>
+  <p>
+    <i>#Dari 1 Baris Pertama, Sampai 1 Project Pertama</i>
+  </p>
+</div>
 
-## Get started
+---
 
-1. Install dependencies
+## 📖 Tentang Aplikasi
 
-   ```bash
-   npm install
-   ```
+**TechXperience** adalah platform edukasi teknologi berbasis mobile yang dirancang untuk membantu pengguna mempelajari berbagai bidang IT mulai dari dasar hingga tingkat lanjut. Aplikasi ini tidak hanya menyediakan materi pembelajaran, tetapi juga menghubungkan pengguna dengan komunitas, event kompetisi, dan peluang karir profesional.
 
-2. Start the app
+Visi kami adalah mencetak talenta digital yang siap kerja dengan menyediakan ekosistem belajar yang interaktif, mulai dari pemrograman, desain grafis, hingga jaringan komputer.
 
-   ```bash
-   npx expo start
-   ```
+## ✨ Fitur Utama
 
-In the output, you'll find options to open the app in a
+- **📚 Modul Akademi:** Akses materi pembelajaran terstruktur (Design, MySQL, Jaringan, Frontend, dll) dengan metode yang mudah dipahami.
+- **👥 Community Hub:** Wadah diskusi dan kolaborasi antar sesama pembelajar teknologi.
+- **🏆 Event & Hackathon:** Informasi terupdate mengenai lomba, workshop, dan hackathon untuk mengasah skill.
+- **🎓 Sertifikasi:** Dapatkan sertifikat resmi setelah menyelesaikan modul atau program tertentu.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## 🛠️ Teknologi yang Digunakan
 
-## Get a fresh project
+Aplikasi ini dibangun menggunakan teknologi modern untuk memastikan performa yang cepat dan pengalaman pengguna (UX) yang mulus:
 
-When you're ready, run:
+- **Framework:** [React Native](https://reactnative.dev/) (Expo SDK)
+- **Bahasa Pemrograman:** [TypeScript](https://www.typescriptlang.org/)
+- **Routing & Navigasi:** [Expo Router](https://docs.expo.dev/router/introduction/)
+- **UI Components & Icons:** [Lucide React Native](https://lucide.dev/)
+- **Styling:** React Native StyleSheet
 
-```bash
-npm run reset-project
-```
+## 🚀 Cara Menjalankan Project
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Ikuti langkah-langkah berikut untuk menjalankan aplikasi ini di lingkungan lokal (Local Environment) Anda:
 
-## Learn more
+1.  **Clone Repositori**
 
-To learn more about developing your project with Expo, look at the following resources:
+    ```bash
+    git clone https://github.com/username/TechXperience.git
+    cd TechXperience
+    ```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+2.  **Instal Dependensi**
+    Pastikan Anda sudah menginstal Node.js. Kemudian jalankan perintah:
 
-## Join the community
+    ```bash
+    npm install
+    # atau jika menggunakan yarn
+    yarn install
+    ```
 
-Join our community of developers creating universal apps.
+3.  **Jalankan Aplikasi**
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+    ```bash
+    npx expo start
+    ```
+
+4.  **Jalankan di Perangkat**
+    - **Fisik:** Scan QR Code yang muncul di terminal menggunakan aplikasi **Expo Go** (Android/iOS).
+    - **Emulator:** Tekan `a` untuk Android Emulator atau `i` untuk iOS Simulator di terminal.
+
+## 📂 Struktur Folder
+
+- `app/`: Berisi source code utama, halaman (screens), dan konfigurasi routing.
+- `app/(tabs)/`: Halaman utama dengan navigasi bar (Home, Akademi, Reels, dll).
+- `assets/`: Penyimpanan aset statis seperti gambar (`logo.png`, banner) dan font.
+- `components/`: Komponen UI yang dapat digunakan kembali (Reusable Components).
+
+---
+
+<div align="center">
+  Dibuat dengan 💙 oleh Tim TechXperience
+</div>

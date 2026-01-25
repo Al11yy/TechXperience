@@ -1,33 +1,93 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
-
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { Tabs } from "expo-router";
+import React from "react";
+import { Platform } from "react-native";
+// Import icon yang sesuai dari lucide
+import {
+  Award,
+  Clapperboard,
+  GraduationCap,
+  House,
+  User,
+} from "lucide-react-native";
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
         headerShown: false,
-        tabBarButton: HapticTab,
+        // Warna icon saat aktif (Biru terang sesuai gambar)
+        tabBarActiveTintColor: "#0095F6",
+        // Warna icon saat tidak aktif (Putih/Abu terang)
+        tabBarInactiveTintColor: "#E0E0E0",
+
+        // Styling container navbar
+        tabBarStyle: {
+          backgroundColor: "#1A1A1A", // Warna background gelap (Dark Grey/Black)
+          borderTopWidth: 0, // Hilangin garis border atas biar clean
+          height: Platform.OS === "ios" ? 90 : 70, // Tinggi disesuaikan
+          paddingBottom: Platform.OS === "ios" ? 30 : 12,
+          paddingTop: 5,
+          elevation: 0,
+        },
+        // Styling teks label di bawah icon
+        tabBarLabelStyle: {
+          fontSize: 11,
+          fontWeight: "500",
+          marginTop: 4,
+        },
       }}>
+      {/* 1. Home */}
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: "Home",
+          tabBarIcon: ({ color }) => (
+            <House size={24} color={color} strokeWidth={2.5} />
+          ),
         }}
       />
+
+      {/* 2. Akademi */}
       <Tabs.Screen
-        name="explore"
+        name="akademi" // Pastiin lo punya file app/(tabs)/akademi.tsx
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: "Akademi",
+          tabBarIcon: ({ color }) => (
+            <GraduationCap size={24} color={color} strokeWidth={2.5} />
+          ),
+        }}
+      />
+
+      {/* 3. Reels */}
+      <Tabs.Screen
+        name="reels" // Pastiin lo punya file app/(tabs)/reels.tsx
+        options={{
+          title: "Reels",
+          tabBarIcon: ({ color }) => (
+            <Clapperboard size={24} color={color} strokeWidth={2.5} />
+          ),
+        }}
+      />
+
+      {/* 4. sertifikat */}
+      <Tabs.Screen
+        name="serti" // Pastiin lo punya file app/(tabs)/membership.tsx
+        options={{
+          title: "Sertifikat",
+          tabBarIcon: ({ color }) => (
+            <Award size={24} color={color} strokeWidth={2.5} />
+          ),
+        }}
+      />
+
+      {/* 5. acc */}
+      <Tabs.Screen
+        name="account" // Pastiin lo punya file app/(tabs)/membership.tsx
+        options={{
+          title: "Akun",
+          tabBarIcon: ({ color }) => (
+            <User size={24} color={color} strokeWidth={2.5} />
+          ),
         }}
       />
     </Tabs>
