@@ -21,6 +21,8 @@ export default function RootLayout() {
         <Stack.Screen name="confirm" options={{ headerShown: false }} />
         <Stack.Screen name="survey" options={{ headerShown: false }} />
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="account" options={{ headerShown: false }} />
+        <Stack.Screen name="serti" options={{ headerShown: false }} />
         <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
       </Stack>
       <StatusBar style="auto" />

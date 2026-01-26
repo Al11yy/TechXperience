@@ -4,7 +4,7 @@ import React from 'react';
 import { Image, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-export default function index() {
+export default function Register() {
   const router = useRouter();
   
     return (

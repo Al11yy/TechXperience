@@ -3,11 +3,11 @@ import React from "react";
 import { Platform } from "react-native";
 // Import icon yang sesuai dari lucide
 import {
-  Award,
   Clapperboard,
+  Crown,
   GraduationCap,
   House,
-  User,
+  Newspaper
 } from "lucide-react-native";
 
 export default function TabLayout() {
@@ -15,14 +15,14 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        // Warna icon saat aktif (Biru terang sesuai gambar)
+        
         tabBarActiveTintColor: "#0095F6",
-        // Warna icon saat tidak aktif (Putih/Abu terang)
-        tabBarInactiveTintColor: "#E0E0E0",
+        
+        tabBarInactiveTintColor: "#b7b7b7",
 
         // Styling container navbar
         tabBarStyle: {
-          backgroundColor: "#1A1A1A", // Warna background gelap (Dark Grey/Black)
+          backgroundColor: "#ffffff", // Warna background gelap (Dark Grey/Black)
           borderTopWidth: 0, // Hilangin garis border atas biar clean
           height: Platform.OS === "ios" ? 90 : 70, // Tinggi disesuaikan
           paddingBottom: Platform.OS === "ios" ? 30 : 12,
@@ -69,27 +69,53 @@ export default function TabLayout() {
         }}
       />
 
-      {/* 4. sertifikat */}
+      {/* 4. news */}
       <Tabs.Screen
-        name="serti" // Pastiin lo punya file app/(tabs)/membership.tsx
+        name="news" // Pastiin lo punya file app/(tabs)/reels.tsx
+        options={{
+          title: "Berita",
+          tabBarIcon: ({ color }) => (
+            <Newspaper size={24} color={color} strokeWidth={2.5} />
+          ),
+        }}
+      />
+
+      {/* 5. membership */}
+      <Tabs.Screen
+        name="member" // Pastiin lo punya file app/(tabs)/reels.tsx
+        options={{
+          title: "Membership",
+          tabBarIcon: ({ color }) => (
+            <Crown size={24} color={color} strokeWidth={2.5} />
+          ),
+        }}
+      />
+
+
+
+      {/* 4. sertifikat */}
+      {/* <Tabs.Screen
+        name="serti" 
         options={{
           title: "Sertifikat",
           tabBarIcon: ({ color }) => (
             <Award size={24} color={color} strokeWidth={2.5} />
           ),
         }}
-      />
+      /> */}
+
 
       {/* 5. acc */}
-      <Tabs.Screen
-        name="account" // Pastiin lo punya file app/(tabs)/membership.tsx
+      {/* <Tabs.Screen
+        name="account" 
         options={{
           title: "Akun",
           tabBarIcon: ({ color }) => (
             <User size={24} color={color} strokeWidth={2.5} />
           ),
         }}
-      />
+      /> */}
+
     </Tabs>
   );
 }

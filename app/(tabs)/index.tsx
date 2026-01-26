@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import {
   Bell,
   BookOpen,
@@ -39,7 +40,7 @@ export default function HomeScreen() {
           <TouchableOpacity>
             <Search color="#000" size={24} />
           </TouchableOpacity>
-          <TouchableOpacity>
+          <TouchableOpacity onPress={() => router.push('/account')}>
             <User color="#000" size={24} />
           </TouchableOpacity>
         </View>
