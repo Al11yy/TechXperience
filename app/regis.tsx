@@ -1,12 +1,16 @@
 import { useRouter } from 'expo-router';
 import { Mail } from 'lucide-react-native';
-import React from 'react';
+import React, { useState } from 'react';
 import { Image, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 export default function Register() {
   const router = useRouter();
-  
+  const [email, setEmailname] = useState ('');
+
+  const isValid = email.length >= 5;
+
+
     return (
     
     <SafeAreaView style={{flex:1, backgroundColor: '#fff'}}>
@@ -34,12 +38,20 @@ export default function Register() {
                             placeholderTextColor="#66666663"
                             autoCapitalize="none"
                             keyboardType="email-address"
+                            value={email}
+                            onChangeText={setEmailname}
                             />
                         </View>
 
                         </View>
 
-                        <TouchableOpacity style={styles.button} onPress={() => router.push('/confirm')}>
+                        <TouchableOpacity 
+                        disabled={!isValid}
+                        style = {[ styles.button,
+                            styles.button, 
+                            { backgroundColor: isValid ? '#0186FF' : '#999' } 
+                        ]}
+                        onPress={() => router.push('/confirm')} >
                         <Text style={styles.buttonText}>Daftar</Text>
                         </TouchableOpacity>
 

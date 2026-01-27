@@ -3,6 +3,7 @@ import React from "react";
 import { Platform } from "react-native";
 // Import icon yang sesuai dari lucide
 import {
+  Award,
   Clapperboard,
   Crown,
   GraduationCap,
@@ -90,19 +91,6 @@ export default function TabLayout() {
           ),
         }}
       />
-
-
-
-      {/* 4. sertifikat */}
-      {/* <Tabs.Screen
-        name="serti" 
-        options={{
-          title: "Sertifikat",
-          tabBarIcon: ({ color }) => (
-            <Award size={24} color={color} strokeWidth={2.5} />
-          ),
-        }}
-      /> */}
 
 
       {/* 5. acc */}

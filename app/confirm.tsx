@@ -27,6 +27,8 @@ export default function Verification() {
     }
   };
 
+  const isValid = otp.every((digit) => digit !== '');
+
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: '#fff' }}>
       <View style={styles.container}>
@@ -62,7 +64,11 @@ export default function Verification() {
         </View>
 
         {/* Button Lanjut */}
-        <TouchableOpacity style={styles.button} onPress={() => router.push('/survey')}>
+        <TouchableOpacity 
+          style={[styles.button, { backgroundColor: isValid ? '#0186FF' : '#999' }]} 
+          disabled={!isValid}
+          onPress={() => router.push('/survey')}
+        >
           <Text style={styles.buttonText}>Lanjut</Text>
         </TouchableOpacity>
 

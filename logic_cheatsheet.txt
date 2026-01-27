@@ -1,0 +1,108 @@
+=============================================
+🔥 CHEATSHEET LOGIKA PEMROGRAMAN (BAHASA MANUSIA) 🔥
+=============================================
+
+1. OPERATOR && (AND)
+---------------------------------------------
+👉 Konsep: "SEMUA HARUS BENAR" (Strict / Ketat)
+👉 Analogi: Gembok Ganda (Kunci A DAN Kunci B harus ada).
+👉 Rumus:
+   TRUE  && TRUE  = TRUE  (Lolos)
+   TRUE  && FALSE = FALSE (Gagal)
+   FALSE && FALSE = FALSE (Gagal)
+
+👉 Studi Kasus (Login):
+   "User baru boleh masuk kalau Username ADA isinya DAN Password ADA isinya."
+   
+   if (username !== "" && password !== "") {
+       login();
+   }
+
+
+2. OPERATOR || (OR)
+---------------------------------------------
+👉 Konsep: "SALAH SATU AJA BENAR, UDAH CUKUP" (Santai)
+👉 Analogi: Masuk Club (Punya Tiket ATAU Kenal Orang Dalam).
+👉 Rumus:
+   TRUE  || FALSE = TRUE  (Lolos)
+   FALSE || TRUE  = TRUE  (Lolos)
+   FALSE || FALSE = FALSE (Gagal - cuma ini yang gagal)
+
+👉 Studi Kasus (Diskon Ongkir):
+   "Dapet Gratis Ongkir kalau belanja di atas 50rb ATAU dia Member VIP."
+   
+   if (totalBelanja > 50000 || isMemberVIP) {
+       ongkir = 0;
+   }
+
+
+3. OPERATOR ! (NOT)
+---------------------------------------------
+👉 Konsep: "PEMBALIK FAKTA"
+👉 Analogi: Saklar Lampu.
+👉 Rumus:
+   !TRUE  = FALSE
+   !FALSE = TRUE
+
+👉 Studi Kasus (Loading Screen):
+   "Tampilkan konten HANYA JIKA TIDAK sedang loading."
+   
+   if (!isLoading) {
+       tampilkanData();
+   }
+
+
+4. TERNARY OPERATOR (? :)
+---------------------------------------------
+👉 Konsep: "IF-ELSE VERSI PENDEK" (Satu Baris)
+👉 Rumus:
+   Kondisi ? "Nilai Kalau Benar" : "Nilai Kalau Salah"
+
+👉 Studi Kasus (Status Online):
+   "Kalau user online warnanya Hijau, kalau offline warnanya Abu-abu."
+   
+   color: isOnline ? 'green' : 'gray'
+
+
+5. SHORT-CIRCUIT (JALAN PINTAS)
+---------------------------------------------
+👉 Trik && (AND):
+   Digunakan untuk memunculkan komponen HANYA jika syarat terpenuhi.
+   
+👉 Studi Kasus (Tombol Hapus):
+   "Tombol 'X' cuma muncul kalau ada tulisan di kolom search."
+   
+   { search.length > 0 && <TombolDelete /> }
+   // Baca: Ada tulisan? Oke render tombol. Gak ada? Skip.
+
+
+6. CONTOH PENERAPAN DI UI (VISUAL)
+---------------------------------------------
+Biar makin kebayang, ini cara logic mengubah tampilan aplikasi kamu.
+
+A. DI TOMBOL (BUTTON)
+👉 Kasus: Tombol mati kalau form belum lengkap.
+   disabled={!isFormValid}
+   (Baca: Disable tombol JIKA form TIDAK valid)
+
+👉 Kasus: Ganti warna tombol (Biru=Aktif, Abu=Mati).
+   backgroundColor: isFormValid ? 'blue' : 'gray'
+
+B. DI TEKS (TEXT)
+👉 Kasus: Status Pembayaran (Ganti Teks & Warna sekaligus).
+   <Text style={{ color: isPaid ? 'green' : 'red' }}>
+     {isPaid ? "LUNAS" : "BELUM BAYAR"}
+   </Text>
+
+C. DI TABEL / LIST (ARRAY)
+👉 Kasus: Warna selang-seling (Zebra Striping).
+   backgroundColor: index % 2 === 0 ? 'white' : '#f0f0f0'
+   (Baca: Kalau urutan genap putih, kalau ganjil abu-abu)
+
+👉 Kasus: Menampilkan pesan kalau data kosong.
+   { dataList.length === 0 && <Text>Data tidak ditemukan</Text> }
+
+D. DI INPUT FORM
+👉 Kasus: Show/Hide Password.
+   secureTextEntry={!showPassword}
+   (Baca: Sembunyikan teks JIKA showPassword bernilai false)

@@ -84,11 +84,11 @@ export default function NewsScreen() {
                 reporter="Reporter Mas"
                 date="17 Jan 2026"
                 initialSaves={2.3}
-            />
+                />
             
             {/* Card 2 */}
             <FeaturedCard 
-                image="https://img.freepik.com/free-photo/view-futuristic-robot-controlled-by-human_23-2151007673.jpg" 
+                image="https://img.freepik.com/free-photo/soccer-players-action-professional-stadium_654080-1130.jpg" 
                 title="Ryzen comeback, join AE"
                 reporter="Reporter Mas"
                 date="17 Jan 2026"

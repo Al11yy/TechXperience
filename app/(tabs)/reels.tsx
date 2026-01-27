@@ -5,7 +5,6 @@ import {
   MessageCircle,
   MoreHorizontal,
   Music,
-  Search,
   Send
 } from "lucide-react-native";
 import React, { useState } from "react";
@@ -17,7 +16,6 @@ import {
   StatusBar,
   StyleSheet,
   Text,
-  TextInput,
   TouchableOpacity,
   View
 } from "react-native";
@@ -50,22 +48,13 @@ export default function ReelsScreen() {
         style={styles.gradientOverlay}
       />
 
-      {/* 3. HEADER & SEARCH BAR */}
+      {/* 3. HEADER */}
       <SafeAreaView style={styles.headerContainer}>
         <View style={styles.headerTop}>
             <Text style={styles.headerTitle}>Reels</Text>
             <TouchableOpacity>
                 <Camera color="#fff" size={26} strokeWidth={2} />
             </TouchableOpacity>
-        </View>
-        
-        <View style={styles.searchBarContainer}>
-            <Search color="rgba(255,255,255,0.8)" size={18} />
-            <TextInput 
-                placeholder="Cari inspirasi..." 
-                placeholderTextColor="rgba(255,255,255,0.8)"
-                style={styles.searchInput}
-            />
         </View>
       </SafeAreaView>
 
@@ -172,27 +161,11 @@ const styles = StyleSheet.create({
       flexDirection: 'row',
       justifyContent: 'space-between',
       alignItems: 'center',
-      marginBottom: 15,
   },
   headerTitle: {
       fontSize: 22,
       fontWeight: 'bold',
       color: '#fff',
-  },
-  searchBarContainer: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      backgroundColor: 'rgba(255,255,255,0.15)',
-      borderRadius: 8,
-      paddingHorizontal: 10,
-      paddingVertical: 8,
-      gap: 8,
-  },
-  searchInput: {
-      flex: 1,
-      color: 'white',
-      fontSize: 14,
-      padding: 0,
   },
 
   // Content

@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { Eye, EyeOff, Lock, Mail } from 'lucide-react-native';
-import React from 'react';
+import React, { useState } from 'react';
 import { Image, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -8,6 +8,12 @@ export default function Login() {
   const router = useRouter();
   const [showPassword, setShowPassword] = React.useState(false);
   const [rememberMe, setRememberMe] = React.useState(false);
+
+  const [password, setPassword] = useState ('');
+  const [email, setEmailname] = useState ('');
+    
+  const isValid = email.endsWith('@gmail.com') && password.length >= 8;
+
   
     return (
     
@@ -25,8 +31,9 @@ export default function Login() {
 
                     {/* Form */}
                     <View style={styles.formContainer}>
+                      
                         <View style={styles.inputGroup}>
-                            
+
                             <Text style={styles.label}>Email atau Nomor HP</Text>
                             <View style={styles.inputContainer}>
                             <Mail color="#66666663" size={20} style={styles.inputIcon} />
@@ -36,8 +43,17 @@ export default function Login() {
                             placeholderTextColor="#66666663"
                             autoCapitalize="none"
                             keyboardType="email-address"
+                            value={email}
+                            onChangeText={setEmailname}
                             />
+
                         </View>
+
+                        {email.length > 0 && !email.endsWith('@gmail.com') && (
+                          <Text style={{ color: '#ef4444', fontSize: 12, marginTop: 4, marginLeft: 4 }}>
+                            ⚠️ Email harus menggunakan @gmail.com
+                          </Text>
+                        )}
 
                         </View>
 
@@ -50,7 +66,10 @@ export default function Login() {
                             placeholder="Kata Sandi"
                             placeholderTextColor="#66666663"
                             secureTextEntry={!showPassword}
+                            value={password}
+                            onChangeText={setPassword}
                             />
+                            
                             <TouchableOpacity onPress={() => setShowPassword(!showPassword)}>
                             {showPassword ? (
                                 <EyeOff color="#66666663" size={20} />
@@ -59,7 +78,16 @@ export default function Login() {
                             )}
                             </TouchableOpacity>
                             </View>
+
+                          {password.length > 0 && password.length < 8 && (
+                          <Text style={{ color: '#ef4444', fontSize: 12, marginTop: 4, marginLeft: 4 }}>
+                            ⚠️ Password minimal 8 karakter
+                          </Text>
+                        )}
+
                         </View>
+                        
+                        
                         
                         <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center'}}>
                         <TouchableOpacity 
@@ -76,7 +104,14 @@ export default function Login() {
                         
                             
                         </View>
-                        <TouchableOpacity style={styles.button} onPress={() => router.push('/(tabs)')}>
+                        <TouchableOpacity 
+                        style={[
+                            styles.button, 
+          
+                            { backgroundColor: isValid && isValid ? '#0186FF' : '#999' } 
+                        ]}
+                        disabled={!isValid}
+                        onPress={() => router.push('/(tabs)')}>
                         <Text style={styles.buttonText}>Masuk</Text>
                         </TouchableOpacity>
 
